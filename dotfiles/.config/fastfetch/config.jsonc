@@ -1,0 +1,27 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+
+  "allowSlow": true,
+  "execTimeout": 2000,
+
+  "logo": { "type": "none" },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "uptime",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "battery",
+    "poweradapter",
+    {
+      "type": "custom",
+      "key": "Shell",
+      "format": "\n\u001b[33m[functions]\u001b[0m\n\u001b[31mfzf_dirs\u001b[0m      → browse directories with fzf\n\u001b[31mzfz\u001b[0m           → jump through directories with zoxide + fzf\n\u001b[31mfzf_git_branch\u001b[0m → select a git branch\n\u001b[31mkill_port\u001b[0m     → choose a process by port and kill it\n\u001b[31mport54\u001b[0m        → inspect local, docker, and ssh port 54 bindings\n\u001b[33m[aliases]\u001b[0m\n\u001b[35mls\u001b[0m  → eza -a --icons\n\u001b[35mlt\u001b[0m  → eza -T --icons\n\u001b[35mlz\u001b[0m  → lazydocker\n\u001b[35mrr\u001b[0m  → ranger"
+    },
+    "separator"
+  ]
+}

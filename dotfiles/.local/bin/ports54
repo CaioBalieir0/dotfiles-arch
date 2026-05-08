@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+OUT=""
+
+while read -r line; do
+  NAME=$(echo "$line" | awk '{print $1}')
+  PORTS=$(echo "$line" | cut -d' ' -f2-)
+
+  while read -r mapping; do
+    HOST_PORT=$(echo "$mapping" | awk -F: '{print $2}' | awk -F- '{print $1}')
+    CONTAINER_PORT=$(echo "$mapping" | awk -F'->' '{print $2}' | awk -F/ '{print $1}')
+
+    if [ "$CONTAINER_PORT" = "5432" ]; then
+      OUT="${OUT}${NAME} [${HOST_PORT}], "
+    fi
+  done < <(
+    echo "$PORTS" | grep -oE '[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+:[0-9]+->[0-9]+/tcp'
+  )
+
+done < <(
+  docker ps --format '{{.Names}} {{.Ports}}'
+)
+
+if [ -z "$OUT" ]; then
+  echo -e "\e[1;34mPostgres:\e[0m ----"
+else
+  echo -e "\e[1;34mPostgres:\e[0m ${OUT%, }"
+fi

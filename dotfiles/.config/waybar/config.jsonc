@@ -1,0 +1,33 @@
+{
+  "style": "~/.config/waybar/style.css",
+  
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  
+  "modules-left": [
+    "custom/launcher",
+    "hyprland/workspaces",
+    "custom/weather",
+    "custom/updates",
+    "custom/cava"
+  ],
+  
+  "modules-center": [
+    "memory",
+    "cpu"
+  ],
+  
+  "modules-right": [
+    "battery",
+    "keyboard-state",
+    "backlight",
+    "pulseaudio",
+    "network",
+    "clock",
+    "custom/notification",
+    "tray"
+  ],
+
+  "include": "~/.config/waybar/modules.jsonc"
+}
