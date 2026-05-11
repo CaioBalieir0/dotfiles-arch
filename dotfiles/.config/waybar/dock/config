@@ -1,0 +1,18 @@
+{
+  "layer": "overlay",
+  "position": "bottom",
+  "exclusive": false,
+  "passthrough": true,
+
+  "height": 54,
+
+  "modules-left": ["custom/workspace-apps"],
+  "return-type": "json",
+
+  "custom/workspace-apps": {
+    "exec": "~/.config/waybar/scripts/workspace-apps.sh",
+    "return-type": "json",
+    "interval": 1,
+    "tooltip": false
+  }
+}

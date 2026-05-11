@@ -1,0 +1,19 @@
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 24px;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+#custom-workspace-apps {
+  background: rgba(20, 20, 25, 0.85);
+  color: #22d3ee;
+
+  padding: 10px 20px;
+  border-radius: 20px;
+
+  margin-left: 10px;
+  margin-bottom: 8px;
+}
