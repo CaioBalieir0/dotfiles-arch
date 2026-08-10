@@ -1,0 +1,15 @@
+# Keep Starship's default module order, replacing only git_branch with a custom
+# clickable GitHub branch module and clickable PR number.
+format = "$username$hostname$localip$shlvl$singularity$kubernetes$nats$directory$vcsh$fossil_branch$fossil_metrics${custom.git_branch_link}${custom.github_pr}$git_commit$git_state$git_metrics$git_status$hg_branch$hg_state$pijul_channel$docker_context$package$bun$c$cmake$cobol$cpp$daml$dart$deno$dotnet$elixir$elm$erlang$fennel$fortran$gleam$golang$gradle$haskell$haxe$helm$java$julia$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa$perl$php$pulumi$purescript$python$quarto$raku$rlang$red$ruby$rust$scala$solidity$swift$terraform$typst$vlang$vagrant$xmake$zig$buf$guix_shell$nix_shell$conda$pixi$meson$spack$memory_usage$aws$gcloud$openstack$azure$direnv$env_var$mise$crystal$custom$sudo$cmd_duration$line_break$jobs$battery$time$status$container$netns$os$shell$character"
+
+[custom.git_branch_link]
+command = "printf '%s' \"$CURRENT_GIT_BRANCH_LINK\""
+when = "test -n \"$CURRENT_GIT_BRANCH_LINK\""
+format = "$output"
+unsafe_no_escape = true
+
+[custom.github_pr]
+command = "printf '%s' \"$CURRENT_PR_NUMBER\""
+when = "test -n \"$CURRENT_PR_NUMBER\""
+format = "$output "
+unsafe_no_escape = true

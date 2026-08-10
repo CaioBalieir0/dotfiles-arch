@@ -30,6 +30,7 @@ This repo currently includes configuration and assets for:
 
 - Hyprland
 - Hyprpaper
+- Wallpaper assets under `~/Images/wallpaper`
 - Waybar
 - Wlogout
 - Kitty
@@ -39,6 +40,7 @@ This repo currently includes configuration and assets for:
 - Flameshot
 - Vicinae
 - Zsh
+- Starship prompt configuration
 - Personal scripts in `~/bin` and `~/.local/bin`
 
 ## Required Applications
@@ -63,10 +65,13 @@ This repo currently includes configuration and assets for:
 
 ### Shell
 - `zsh` - main shell
-- `starship` - shell prompt
+- `starship` - shell prompt, including custom clickable GitHub branch and PR context
 - `fzf` - fuzzy finder used by shell functions
 - `zoxide` - smart directory jumping used by shell functions
 - `git` - used by shell helpers and Vicinae GitHub scripts
+- `gh` - GitHub CLI used by the Starship PR helper
+- `eza` - replacement for `ls` used by shell aliases
+- `bat` - pager and previewer used by shell aliases and `MANPAGER`
 
 ### Zsh Plugins
 - `zsh-autosuggestions` - inline command suggestions
@@ -112,6 +117,7 @@ This repo currently includes configuration and assets for:
 - `docker` - used by the `port54` shell helper
 - `xdotool` - required by `bin/anti_afk.sh`
 - `reflector` - required by `bin/update_mirrors.sh`
+- `brightnessctl` - also used by `bin/lid-headless-mode` to turn off the keyboard backlight when the lid closes
 
 ### Optional Tools
 - `vicinae` - launcher/command palette used by `vicinae server` and custom scripts

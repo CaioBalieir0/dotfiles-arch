@@ -24,10 +24,7 @@ bindkey "^[[1;5C" forward-word
 # ===============
 # ALIASES
 # ===============
-alias ls='eza -a --icons'
-alias lt='eza -T --icons'
-alias lz='lazydocker'
-alias rr='ranger'
+[[ -f "$HOME/.config/zsh/aliases.zsh" ]] && source "$HOME/.config/zsh/aliases.zsh"
 
 # =========================
 # FZF
@@ -59,56 +56,20 @@ setopt hist_find_no_dups
 # ====================
 # FUNCTIONS
 # ====================
-fzf_dirs() {
-  cd "$(find . -type d | fzf +s)" || return
-}
-
-zfz() {
-  cd "$(zoxide query -l | fzf +s)" || return
-}
-
-fzf_git_branch() {
-  local branch
-  branch=$(git branch --all --color=always | fzf --ansi --no-sort --reverse --prompt="Branch> ") || return
-  git checkout "$(echo "$branch" | sed 's/.* //')"
-}
-
-kill_port() {
-  local pid
-  pid=$(lsof -i -P -n | fzf --prompt="Escolha o processo para matar> " | awk '{print $2}') || return
-
-  if [[ -n "$pid" ]]; then
-    echo "Encerrando processo $pid..."
-    kill "$pid"
-    sleep 2
-
-    if kill -0 "$pid" 2>/dev/null; then
-      echo "Forçando encerramento..."
-      kill -9 "$pid"
-    fi
-  fi
-}
-
-port54() {
-  echo "=== PORTAS TCP LOCAIS ==="
-  lsof -iTCP -sTCP:LISTEN -Pn | grep ':54' || echo "nenhuma porta local 54 encontrada"
-
-  echo
-  echo "=== PORTAS DOCKER ==="
-  docker ps --format "table {{.Names}}\t{{.Ports}}" | grep ':54' || echo "nenhum container docker com porta 54 encontrado"
-
-  echo
-  echo "=== TÚNEIS SSH ==="
-  ps -ef | grep '[s]sh.*-L.*:54' || echo "nenhum túnel ssh com porta 54 encontrado"
-}
+[[ -f "$HOME/.config/zsh/functions.zsh" ]] && source "$HOME/.config/zsh/functions.zsh"
 
 # =========================
 # STARSHIP
 # =========================
+
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _update_starship_git_context
+
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 export _ZO_MAXAGE=50000
-command -v brew >/dev/null 2>&1 && eval "$(brew shellenv)"
+export MANPAGER="bat -plman"
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 # Só roda no terminal interativo
 if [[ -o interactive && "$TERM_PROGRAM" != "vscode" && "$TERM_PROGRAM" != "cursor" ]]; then
     fastfetch
@@ -132,3 +93,12 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
 export PATH="$HOME/.local/bin:$PATH"
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+export PNPM_CONFIG_STRICT_DEP_BUILDS=false
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end

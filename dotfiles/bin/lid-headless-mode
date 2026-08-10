@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -u
+
+monitor="${LAPTOP_MONITOR:-eDP-1}"
+keyboard_backlight="${KBD_BACKLIGHT:-asus::kbd_backlight}"
+
+set_keyboard_backlight() {
+    local value="$1"
+
+    if command -v brightnessctl >/dev/null 2>&1 && \
+        brightnessctl --device="$keyboard_backlight" info >/dev/null 2>&1; then
+        brightnessctl --device="$keyboard_backlight" set "$value" >/dev/null 2>&1 || true
+    fi
+}
+
+case "${1:-}" in
+    close)
+        set_keyboard_backlight 0
+        hyprctl dispatch dpms off "$monitor" >/dev/null
+        ;;
+    open|wake)
+        hyprctl dispatch dpms on "$monitor" >/dev/null
+        ;;
+    *)
+        printf 'Usage: %s {close|open|wake}\n' "${0##*/}" >&2
+        exit 2
+        ;;
+esac

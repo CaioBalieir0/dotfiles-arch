@@ -1,0 +1,6 @@
+alias ls='eza -a --icons=auto'
+alias lt='eza -T --icons=auto'
+alias lz='lazydocker'
+alias rr='ranger'
+alias cat='bat --paging=never'
+alias fzf='fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"'
